@@ -1,50 +1,50 @@
-# School Schedule Allocator (CALENDARIO)
+# Alocador de Horários Acadêmicos (CALENDARIO)
 
-A web-based academic scheduling system developed as a Capstone Project (TCC). The application automates the distribution and allocation of class schedules based on course workload, shift constraints, and teacher availability.
+Sistema web de agendamento e alocação de horários acadêmicos desenvolvido como Trabalho de Conclusão de Curso (TCC). A aplicação automatiza a distribuição e alocação de aulas com base na carga horária das disciplinas, restrições de turno e disponibilidade dos professores.
 
-> **Note on Project Scope:** This repository is a collaborative academic project. My primary role was **Backend Architecture, Database Modeling, and Core Allocation Logic**. The frontend interface was built using Bootstrap and AI-assisted layout tools.
-
----
-
-## Key Features & Core Logic
-
-- **Smart Automated Allocation:** Distributes class sessions across a visual calendar without schedule collisions.
-- **Dynamic Reallocation:** Allows manual override and reallocation of scheduled classes at any time.
-- **Resource Constraints Management:**
-  - **Workload Compliance:** Automatically calculates and allocates total class hours based on the subject's required workload.
-  - **Shift & Availability Rules:** Maps classes to 4-hour time blocks (shifts) while matching teacher availability.
-  - **Distribution Limits:** Ensures a maximum of **1 class per subject per day** to optimize learning distribution.
+> **Nota sobre o Escopo do Projeto:** Este repositório é um projeto acadêmico colaborativo. Meu papel principal foi na **Arquitetura de Backend, Modelagem do Banco de Dados e Lógica Central de Alocação**. A interface de frontend foi desenvolvida utilizando Bootstrap e ferramentas de auxílio por IA.
 
 ---
 
-## Core Domain Entities
+## Funcionalidades e Lógica Central
 
-The backend engine revolves around three primary entities:
-1. **Subjects (`materias`):** Stores workload, subject metadata, and target shift.
-2. **Professors (`professores`):** Stores professor availability and assigned subjects.
-3. **Classes (`aulas`):** The generated entity representing an allocated 4-hour class session tied to a subject, professor, and calendar slot.
-
----
-
-## Tech Stack
-
-- **Backend Logic:** PHP
-- **Database:** MySQL
-- **Frontend / UI:** HTML5, CSS3, JavaScript, Bootstrap
+- **Alocação Automatizada Inteligente:** Distribui as aulas em um calendário visual evitando conflitos de horários.
+- **Realocação Dinâmica:** Permite o ajuste e a realocação manual das aulas agendadas a qualquer momento.
+- **Gestão de Restrições e Recursos:**
+  - **Cumprimento de Carga Horária:** Calcula e aloca automaticamente a quantidade de aulas até fechar a carga horária total da matéria.
+  - **Regras de Turnos e Disponibilidade:** Mapeia as aulas em blocos de 4 horas (turnos), respeitando a disponibilidade informada por cada professor.
+  - **Limite de Distribuição:** Garante o limite máximo de **1 aula por matéria por dia** para otimizar a distribuição do aprendizado.
 
 ---
 
-## Project Structure
+## Entidades Principais do Sistema
+
+O motor de backend opera sobre três entidades principais:
+1. **Matérias (`materias`):** Armazena carga horária, metadados da disciplina e turno de destino.
+2. **Professores (`professores`):** Armazena a disponibilidade dos docentes e as matérias associadas.
+3. **Aulas (`aulas`):** Entidade gerada que representa uma sessão de aula de 4 horas alocada a uma matéria, professor e data do calendário.
+
+---
+
+## Tecnologias Utilizadas
+
+- **Lógica de Backend:** PHP
+- **Banco de Dados:** MySQL
+- **Frontend / Interface:** HTML5, CSS3, JavaScript, Bootstrap
+
+---
+
+## Estrutura do Projeto
 
 ```text
 CALENDARIO/
-├── alocacao/       # Core scheduling logic and allocation algorithms
-├── bd/             # Database connection and SQL query scripts
-├── forms/          # Form processing and input validation
-├── templates/      # Layout templates and components
-├── css/            # Style sheets
-├── images/         # Static assets
-├── conexao.php     # Database connection driver
-├── createtables.php# Database initialization and schema creation
-├── index.php       # Application entry point
-└── navbar.php      # Global navigation component
+├── alocacao/       # Lógica central de agendamento e algoritmos de alocação
+├── bd/             # Conexão com o banco de dados e scripts de consultas SQL
+├── forms/          # Processamento de formulários e validação de dados
+├── templates/      # Templates de layout e componentes visuais
+├── css/            # Folhas de estilo
+├── images/         # Arquivos estáticos e imagens
+├── conexao.php     # Script de conexão com o banco de dados
+├── createtables.php# Script de inicialização e criação do schema do banco
+├── index.php       # Ponto de entrada da aplicação
+└── navbar.php      # Componente global de navegação
